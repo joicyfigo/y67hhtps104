@@ -1,0 +1,1442 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "createLeague",
+      "method": "POST",
+      "path": "/api/public/leagues",
+      "file": "src/routes/api/public/leagues.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "teamName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+          },
+          "teamColor": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [
+          "name",
+          "teamName",
+          "teamColor"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getEvent",
+      "method": "GET",
+      "path": "/api/public/events/$id",
+      "file": "src/routes/api/public/events.$id.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "seriesId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "circuit": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "countryName": {
+            "type": "string"
+          },
+          "season": {
+            "type": "number"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "practice",
+                    "qualifying",
+                    "sprint",
+                    "race"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "hasResults": {
+                  "type": "boolean"
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "position": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "classified": {
+                        "type": "boolean"
+                      },
+                      "points": {
+                        "type": "number"
+                      },
+                      "driverId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "fullName": {
+                        "type": "string"
+                      },
+                      "shortCode": {
+                        "type": "string"
+                      },
+                      "number": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "teamName": {
+                        "type": "string"
+                      },
+                      "teamColor": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "position",
+                      "classified",
+                      "points",
+                      "driverId",
+                      "fullName",
+                      "shortCode",
+                      "number",
+                      "teamName",
+                      "teamColor"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "name",
+                "startsAt",
+                "hasResults",
+                "results"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "seriesId",
+          "name",
+          "circuit",
+          "countryCode",
+          "countryName",
+          "season",
+          "startsAt",
+          "endsAt",
+          "sessions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getLeague",
+      "method": "GET",
+      "path": "/api/public/leagues/$id",
+      "file": "src/routes/api/public/leagues.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "memberId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "budget": {
+            "type": "number"
+          },
+          "rosterSize": {
+            "type": "number"
+          },
+          "standings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "memberId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "teamName": {
+                  "type": "string"
+                },
+                "teamColor": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "totalPoints": {
+                  "type": "number"
+                },
+                "lastPoints": {
+                  "type": "number"
+                },
+                "driverCount": {
+                  "type": "number"
+                },
+                "isMe": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "memberId",
+                "teamName",
+                "teamColor",
+                "displayName",
+                "totalPoints",
+                "lastPoints",
+                "driverCount",
+                "isMe"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "team": {
+            "type": "object",
+            "properties": {
+              "memberId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "teamName": {
+                "type": "string"
+              },
+              "teamColor": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "isMine": {
+                "type": "boolean"
+              },
+              "totalPoints": {
+                "type": "number"
+              },
+              "spent": {
+                "type": "number"
+              },
+              "drivers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "seriesId": {
+                      "type": "string"
+                    },
+                    "fullName": {
+                      "type": "string"
+                    },
+                    "shortCode": {
+                      "type": "string"
+                    },
+                    "number": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "teamName": {
+                      "type": "string"
+                    },
+                    "teamColor": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "number"
+                    },
+                    "seasonPoints": {
+                      "type": "number"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "earned": {
+                      "type": "number"
+                    },
+                    "isCaptain": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "seriesId",
+                    "fullName",
+                    "shortCode",
+                    "number",
+                    "teamName",
+                    "teamColor",
+                    "price",
+                    "seasonPoints",
+                    "active",
+                    "earned",
+                    "isCaptain"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "recent": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sessionId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "sessionName": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "practice",
+                        "qualifying",
+                        "sprint",
+                        "race"
+                      ]
+                    },
+                    "eventName": {
+                      "type": "string"
+                    },
+                    "seriesId": {
+                      "type": "string"
+                    },
+                    "startsAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                    },
+                    "points": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "sessionId",
+                    "sessionName",
+                    "kind",
+                    "eventName",
+                    "seriesId",
+                    "startsAt",
+                    "points"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "memberId",
+              "teamName",
+              "teamColor",
+              "displayName",
+              "isMine",
+              "totalPoints",
+              "spent",
+              "drivers",
+              "recent"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "code",
+          "budget",
+          "rosterSize",
+          "standings",
+          "team"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getPaddock",
+      "method": "GET",
+      "path": "/api/public/paddock",
+      "file": "src/routes/api/public/paddock.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "practice",
+                    "qualifying",
+                    "sprint",
+                    "race"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "eventId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "eventName": {
+                  "type": "string"
+                },
+                "circuit": {
+                  "type": "string"
+                },
+                "countryName": {
+                  "type": "string"
+                },
+                "seriesId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "name",
+                "startsAt",
+                "eventId",
+                "eventName",
+                "circuit",
+                "countryName",
+                "seriesId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "latest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "practice",
+                    "qualifying",
+                    "sprint",
+                    "race"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "eventId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "eventName": {
+                  "type": "string"
+                },
+                "circuit": {
+                  "type": "string"
+                },
+                "countryName": {
+                  "type": "string"
+                },
+                "seriesId": {
+                  "type": "string"
+                },
+                "podium": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "position": {
+                        "type": "number"
+                      },
+                      "fullName": {
+                        "type": "string"
+                      },
+                      "shortCode": {
+                        "type": "string"
+                      },
+                      "teamColor": {
+                        "type": "string"
+                      },
+                      "points": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "position",
+                      "fullName",
+                      "shortCode",
+                      "teamColor",
+                      "points"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "name",
+                "startsAt",
+                "eventId",
+                "eventName",
+                "circuit",
+                "countryName",
+                "seriesId",
+                "podium"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextEvent": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "seriesId": {
+                    "type": "string"
+                  },
+                  "circuit": {
+                    "type": "string"
+                  },
+                  "countryName": {
+                    "type": "string"
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "seriesId",
+                  "circuit",
+                  "countryName",
+                  "startsAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "memberCount": {
+                  "type": "number"
+                },
+                "teamName": {
+                  "type": "string"
+                },
+                "teamColor": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "number"
+                },
+                "rank": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "code",
+                "memberCount",
+                "teamName",
+                "teamColor",
+                "points",
+                "rank"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "signedIn": {
+            "type": "boolean"
+          },
+          "siteUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "upcoming",
+          "latest",
+          "nextEvent",
+          "leagues",
+          "signedIn",
+          "siteUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getProfile",
+      "method": "GET",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getRules",
+      "method": "GET",
+      "path": "/api/public/rules",
+      "file": "src/routes/api/public/rules.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "budget": {
+            "type": "number"
+          },
+          "rosterSize": {
+            "type": "number"
+          },
+          "captainMultiplier": {
+            "type": "number"
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "practice",
+                    "qualifying",
+                    "sprint",
+                    "race"
+                  ]
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "retirement": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "points",
+                "retirement"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "budget",
+          "rosterSize",
+          "captainMultiplier",
+          "sessions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "joinLeague",
+      "method": "POST",
+      "path": "/api/public/leagues/join",
+      "file": "src/routes/api/public/leagues.join.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 12
+          },
+          "teamName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30
+          },
+          "teamColor": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{6}$"
+          }
+        },
+        "required": [
+          "code",
+          "teamName",
+          "teamColor"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "leaveLeague",
+      "method": "DELETE",
+      "path": "/api/public/leagues/$id",
+      "file": "src/routes/api/public/leagues.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listDrivers",
+      "method": "GET",
+      "path": "/api/public/drivers",
+      "file": "src/routes/api/public/drivers.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "drivers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "seriesId": {
+                  "type": "string"
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "shortCode": {
+                  "type": "string"
+                },
+                "number": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "teamName": {
+                  "type": "string"
+                },
+                "teamColor": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "seasonPoints": {
+                  "type": "number"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "seriesId",
+                "fullName",
+                "shortCode",
+                "number",
+                "teamName",
+                "teamColor",
+                "price",
+                "seasonPoints",
+                "active"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "shortName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "shortName"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "budget": {
+            "type": "number"
+          },
+          "rosterSize": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "drivers",
+          "series",
+          "budget",
+          "rosterSize"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listEvents",
+      "method": "GET",
+      "path": "/api/public/events",
+      "file": "src/routes/api/public/events.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "upcoming",
+              "past"
+            ]
+          },
+          "seriesId": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "scope"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "seriesId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "circuit": {
+                  "type": "string"
+                },
+                "countryCode": {
+                  "type": "string"
+                },
+                "countryName": {
+                  "type": "string"
+                },
+                "season": {
+                  "type": "number"
+                },
+                "startsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endsAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "sessions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "practice",
+                          "qualifying",
+                          "sprint",
+                          "race"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "startsAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      },
+                      "hasResults": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "name",
+                      "startsAt",
+                      "hasResults"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "seriesId",
+                "name",
+                "circuit",
+                "countryCode",
+                "countryName",
+                "season",
+                "startsAt",
+                "endsAt",
+                "sessions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMyLeagues",
+      "method": "GET",
+      "path": "/api/public/leagues",
+      "file": "src/routes/api/public/leagues.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "leagues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "memberCount": {
+                  "type": "number"
+                },
+                "teamName": {
+                  "type": "string"
+                },
+                "teamColor": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "number"
+                },
+                "rank": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "code",
+                "memberCount",
+                "teamName",
+                "teamColor",
+                "points",
+                "rank"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "leagues"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listNews",
+      "method": "GET",
+      "path": "/api/public/news",
+      "file": "src/routes/api/public/news.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "before": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "summary",
+                "url",
+                "imageUrl",
+                "source",
+                "category",
+                "publishedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "items",
+          "categories"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveRoster",
+      "method": "PUT",
+      "path": "/api/public/leagues/$id/roster",
+      "file": "src/routes/api/public/leagues.$id.roster.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "driverIds": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "captainId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "driverIds",
+          "captainId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateProfile",
+      "method": "PATCH",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "displayName"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/pitwall.ts": "sha256:ba5189c5a43db6ae3874cbb74f04f6c90fbce9b8c738e6f5e5b4d43a99a7f300",
+    "src/lib/fantasy/scoring.ts": "sha256:bf24d0fdd90ee62e5fb4d3580a383a1cbe76f79bb4a7269fcf9ea3f2026dcc23",
+    "src/lib/league-errors.ts": "sha256:f20344b8e9d47c49ee015740a5f9c370f6e80b52675a10fb9a0dea181bad550c",
+    "src/lib/leagues.server.ts": "sha256:6c91b97d7cd7a881b7db1105d668064acd3ee12d5b5167f59375b93c26deba4c",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/sync/f1.server.ts": "sha256:fc999a67ef401388a8295185f5bd30dee6b64cc222f2ef99e093e055b9170929",
+    "src/lib/sync/http.server.ts": "sha256:612412063daa77202091821ae30266ffb61dfcdc3f332298df8363a408976610",
+    "src/lib/sync/motogp.server.ts": "sha256:90ec2a2313a62262b196c8eee9dde38d112dba3b90bc104ffed0de4bd856b01e",
+    "src/lib/sync/news.server.ts": "sha256:5b05c041bf9bacd37c39a2442af7bf47c86da7d5fc7126e87074dc6b9c940ec1",
+    "src/lib/sync/run.server.ts": "sha256:8710bf30a7615fa594069d1e267b6c196eacbeb6c4b09cc026504d444f008691",
+    "src/routes/api/public/drivers.ts": "sha256:b0abd8aa2e88cdb9e3e26c3ed1ee76f32a559f88c138255de7dece9ab6323168",
+    "src/routes/api/public/events.$id.ts": "sha256:952f9133117ce35dd63a8ed1792724c31bbfce8618d0aca1fda889cdad808f91",
+    "src/routes/api/public/events.ts": "sha256:d7279a53739149240970d6b7515d973072e5213531ed6e8d5f34a5a4dfea81c9",
+    "src/routes/api/public/hooks/sync.ts": "sha256:65f2957e502b1ab5777d522601cd00a281a2d3346188f527dba4e59816b20b50",
+    "src/routes/api/public/leagues.$id.roster.ts": "sha256:2d0c4dcad07562618e75f3ad92f489514f272a8beb039775aec1b035ea268ce1",
+    "src/routes/api/public/leagues.$id.ts": "sha256:85ade129dba32d9f0f182514142bc461478f4e8737ab4c2e36eeda0f94dd4a61",
+    "src/routes/api/public/leagues.join.ts": "sha256:a8d95ad78e359267f06679f356c50f016282c3c03b4c52d56c5d615d0ec0dc86",
+    "src/routes/api/public/leagues.ts": "sha256:d0e5905fdb5d0786a9b28a0afb7ec0e4e2d7259bae57b7a76c36bd24d91df42e",
+    "src/routes/api/public/news.ts": "sha256:2807574bea39894ca37171d7176b27a33a80a501723cdd983872daecd7f9fcae",
+    "src/routes/api/public/paddock.ts": "sha256:5f33bd45c4a0eb19ba993968ef826709ab48f8b0429b26c6cd02ab489b116bde",
+    "src/routes/api/public/profile.ts": "sha256:0347fc978c47d160198634b0c55ecf76e5cd7eee28fe95e9a3fe99c5e8e4df2f",
+    "src/routes/api/public/rules.ts": "sha256:93caad0a1d08af0e41cbff30ca0ac80756bc22c2e468940e5df33590129c07ef",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

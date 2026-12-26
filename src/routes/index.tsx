@@ -12,10 +12,9 @@ function Index() {
   return (
     <main className="bg-background flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-foreground text-xl font-semibold">Backend for the phone app</h1>
+        <h1 className="text-foreground text-xl font-semibold">PitWall</h1>
         <p className="text-muted-foreground mt-2 text-sm">
-          This web app serves the phone app's API from routes under <code>/api/public</code>. It has no pages of its
-          own.
+          Il fantasy di tutti i motori. PitWall è un'app per telefono: questa pagina tiene accesi i suoi dati.
         </p>
       </div>
     </main>

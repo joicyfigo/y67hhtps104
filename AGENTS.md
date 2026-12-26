@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The phone app (`expo/`) reads and writes only through operations under `src/routes/api/public/`; why: installed builds depend on that contract.
+- Fantasy scoring lives in `src/lib/fantasy/scoring.ts` and is applied by the scheduled sync (`src/lib/sync/`, route `/api/public/hooks/sync`); why: one source for points, the phone only displays them.
+- Roster, budget and league rules are enforced in database functions, not in the phone; why: every caller gets the same rule.
+- A new series is added as a provider module in `src/lib/sync/` plus a row in `series`; why: screens are series-agnostic.

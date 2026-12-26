@@ -11,38 +11,39 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
+// PitWall: the pit wall at night. Asphalt ground, timing-screen ink, start-light red; it moves like a launch off the line.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    background: "#0b0b0d",
+    foreground: "#f5f5f0",
+    card: "#17171b",
+    cardForeground: "#f5f5f0",
+    primary: "#f5222d",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    secondary: "#222228",
+    secondaryForeground: "#f5f5f0",
+    muted: "#1e1e23",
+    mutedForeground: "#a3a3ab",
+    destructive: "#ff6961",
+    destructiveForeground: "#140808",
+    border: "#2a2a31",
+    input: "#1e1e23",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#0b0b0d",
+    foreground: "#f5f5f0",
+    card: "#17171b",
+    cardForeground: "#f5f5f0",
+    primary: "#f5222d",
+    primaryForeground: "#ffffff",
+    secondary: "#222228",
+    secondaryForeground: "#f5f5f0",
+    muted: "#1e1e23",
+    mutedForeground: "#a3a3ab",
+    destructive: "#ff6961",
+    destructiveForeground: "#140808",
+    border: "#2a2a31",
+    input: "#1e1e23",
   },
 } as const;
 
@@ -88,3 +89,13 @@ export const navigationThemes: Record<ColorScheme, Theme> = {
   light: navigationTheme("light", DefaultTheme),
   dark: navigationTheme("dark", DarkTheme),
 };
+
+// The faces: Barlow Condensed italic is the lettering of pit boards and timing towers; Barlow reads the rest.
+export const fonts = {
+  display: "BarlowCondensed_800ExtraBold_Italic",
+  displayBold: "BarlowCondensed_700Bold_Italic",
+  cond: "BarlowCondensed_600SemiBold",
+  body: "Barlow_400Regular",
+  bodyMedium: "Barlow_500Medium",
+  bodySemi: "Barlow_600SemiBold",
+} as const;

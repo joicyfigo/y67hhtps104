@@ -10,33 +10,203 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicDriversRouteImport } from './routes/api/public/drivers'
+import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
+import { Route as ApiPublicLeaguesRouteImport } from './routes/api/public/leagues'
+import { Route as ApiPublicNewsRouteImport } from './routes/api/public/news'
+import { Route as ApiPublicPaddockRouteImport } from './routes/api/public/paddock'
+import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
+import { Route as ApiPublicRulesRouteImport } from './routes/api/public/rules'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicEventsIdRouteImport } from './routes/api/public/events.$id'
+import { Route as ApiPublicHooksSyncRouteImport } from './routes/api/public/hooks/sync'
+import { Route as ApiPublicLeaguesIdRouteImport } from './routes/api/public/leagues.$id'
+import { Route as ApiPublicLeaguesJoinRouteImport } from './routes/api/public/leagues.join'
+import { Route as ApiPublicLeaguesIdRosterRouteImport } from './routes/api/public/leagues.$id.roster'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicDriversRoute = ApiPublicDriversRouteImport.update({
+  id: '/api/public/drivers',
+  path: '/api/public/drivers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
+  id: '/api/public/events',
+  path: '/api/public/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLeaguesRoute = ApiPublicLeaguesRouteImport.update({
+  id: '/api/public/leagues',
+  path: '/api/public/leagues',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNewsRoute = ApiPublicNewsRouteImport.update({
+  id: '/api/public/news',
+  path: '/api/public/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaddockRoute = ApiPublicPaddockRouteImport.update({
+  id: '/api/public/paddock',
+  path: '/api/public/paddock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
+  id: '/api/public/profile',
+  path: '/api/public/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRulesRoute = ApiPublicRulesRouteImport.update({
+  id: '/api/public/rules',
+  path: '/api/public/rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEventsIdRoute = ApiPublicEventsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicEventsRoute,
+} as any)
+const ApiPublicHooksSyncRoute = ApiPublicHooksSyncRouteImport.update({
+  id: '/api/public/hooks/sync',
+  path: '/api/public/hooks/sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLeaguesIdRoute = ApiPublicLeaguesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicLeaguesRoute,
+} as any)
+const ApiPublicLeaguesJoinRoute = ApiPublicLeaguesJoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => ApiPublicLeaguesRoute,
+} as any)
+const ApiPublicLeaguesIdRosterRoute =
+  ApiPublicLeaguesIdRosterRouteImport.update({
+    id: '/roster',
+    path: '/roster',
+    getParentRoute: () => ApiPublicLeaguesIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/drivers': typeof ApiPublicDriversRoute
+  '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/leagues': typeof ApiPublicLeaguesRouteWithChildren
+  '/api/public/news': typeof ApiPublicNewsRoute
+  '/api/public/paddock': typeof ApiPublicPaddockRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/rules': typeof ApiPublicRulesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/hooks/sync': typeof ApiPublicHooksSyncRoute
+  '/api/public/leagues/$id': typeof ApiPublicLeaguesIdRouteWithChildren
+  '/api/public/leagues/join': typeof ApiPublicLeaguesJoinRoute
+  '/api/public/leagues/$id/roster': typeof ApiPublicLeaguesIdRosterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/drivers': typeof ApiPublicDriversRoute
+  '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/leagues': typeof ApiPublicLeaguesRouteWithChildren
+  '/api/public/news': typeof ApiPublicNewsRoute
+  '/api/public/paddock': typeof ApiPublicPaddockRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/rules': typeof ApiPublicRulesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/hooks/sync': typeof ApiPublicHooksSyncRoute
+  '/api/public/leagues/$id': typeof ApiPublicLeaguesIdRouteWithChildren
+  '/api/public/leagues/join': typeof ApiPublicLeaguesJoinRoute
+  '/api/public/leagues/$id/roster': typeof ApiPublicLeaguesIdRosterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/drivers': typeof ApiPublicDriversRoute
+  '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/leagues': typeof ApiPublicLeaguesRouteWithChildren
+  '/api/public/news': typeof ApiPublicNewsRoute
+  '/api/public/paddock': typeof ApiPublicPaddockRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/rules': typeof ApiPublicRulesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/hooks/sync': typeof ApiPublicHooksSyncRoute
+  '/api/public/leagues/$id': typeof ApiPublicLeaguesIdRouteWithChildren
+  '/api/public/leagues/join': typeof ApiPublicLeaguesJoinRoute
+  '/api/public/leagues/$id/roster': typeof ApiPublicLeaguesIdRosterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/drivers'
+    | '/api/public/events'
+    | '/api/public/leagues'
+    | '/api/public/news'
+    | '/api/public/paddock'
+    | '/api/public/profile'
+    | '/api/public/rules'
+    | '/api/public/version'
+    | '/api/public/events/$id'
+    | '/api/public/hooks/sync'
+    | '/api/public/leagues/$id'
+    | '/api/public/leagues/join'
+    | '/api/public/leagues/$id/roster'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/drivers'
+    | '/api/public/events'
+    | '/api/public/leagues'
+    | '/api/public/news'
+    | '/api/public/paddock'
+    | '/api/public/profile'
+    | '/api/public/rules'
+    | '/api/public/version'
+    | '/api/public/events/$id'
+    | '/api/public/hooks/sync'
+    | '/api/public/leagues/$id'
+    | '/api/public/leagues/join'
+    | '/api/public/leagues/$id/roster'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/drivers'
+    | '/api/public/events'
+    | '/api/public/leagues'
+    | '/api/public/news'
+    | '/api/public/paddock'
+    | '/api/public/profile'
+    | '/api/public/rules'
+    | '/api/public/version'
+    | '/api/public/events/$id'
+    | '/api/public/hooks/sync'
+    | '/api/public/leagues/$id'
+    | '/api/public/leagues/join'
+    | '/api/public/leagues/$id/roster'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicDriversRoute: typeof ApiPublicDriversRoute
+  ApiPublicEventsRoute: typeof ApiPublicEventsRouteWithChildren
+  ApiPublicLeaguesRoute: typeof ApiPublicLeaguesRouteWithChildren
+  ApiPublicNewsRoute: typeof ApiPublicNewsRoute
+  ApiPublicPaddockRoute: typeof ApiPublicPaddockRoute
+  ApiPublicProfileRoute: typeof ApiPublicProfileRoute
+  ApiPublicRulesRoute: typeof ApiPublicRulesRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicHooksSyncRoute: typeof ApiPublicHooksSyncRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +218,147 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/drivers': {
+      id: '/api/public/drivers'
+      path: '/api/public/drivers'
+      fullPath: '/api/public/drivers'
+      preLoaderRoute: typeof ApiPublicDriversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/events': {
+      id: '/api/public/events'
+      path: '/api/public/events'
+      fullPath: '/api/public/events'
+      preLoaderRoute: typeof ApiPublicEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/leagues': {
+      id: '/api/public/leagues'
+      path: '/api/public/leagues'
+      fullPath: '/api/public/leagues'
+      preLoaderRoute: typeof ApiPublicLeaguesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/news': {
+      id: '/api/public/news'
+      path: '/api/public/news'
+      fullPath: '/api/public/news'
+      preLoaderRoute: typeof ApiPublicNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/paddock': {
+      id: '/api/public/paddock'
+      path: '/api/public/paddock'
+      fullPath: '/api/public/paddock'
+      preLoaderRoute: typeof ApiPublicPaddockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profile': {
+      id: '/api/public/profile'
+      path: '/api/public/profile'
+      fullPath: '/api/public/profile'
+      preLoaderRoute: typeof ApiPublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/rules': {
+      id: '/api/public/rules'
+      path: '/api/public/rules'
+      fullPath: '/api/public/rules'
+      preLoaderRoute: typeof ApiPublicRulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/events/$id': {
+      id: '/api/public/events/$id'
+      path: '/$id'
+      fullPath: '/api/public/events/$id'
+      preLoaderRoute: typeof ApiPublicEventsIdRouteImport
+      parentRoute: typeof ApiPublicEventsRoute
+    }
+    '/api/public/hooks/sync': {
+      id: '/api/public/hooks/sync'
+      path: '/api/public/hooks/sync'
+      fullPath: '/api/public/hooks/sync'
+      preLoaderRoute: typeof ApiPublicHooksSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/leagues/$id': {
+      id: '/api/public/leagues/$id'
+      path: '/$id'
+      fullPath: '/api/public/leagues/$id'
+      preLoaderRoute: typeof ApiPublicLeaguesIdRouteImport
+      parentRoute: typeof ApiPublicLeaguesRoute
+    }
+    '/api/public/leagues/join': {
+      id: '/api/public/leagues/join'
+      path: '/join'
+      fullPath: '/api/public/leagues/join'
+      preLoaderRoute: typeof ApiPublicLeaguesJoinRouteImport
+      parentRoute: typeof ApiPublicLeaguesRoute
+    }
+    '/api/public/leagues/$id/roster': {
+      id: '/api/public/leagues/$id/roster'
+      path: '/roster'
+      fullPath: '/api/public/leagues/$id/roster'
+      preLoaderRoute: typeof ApiPublicLeaguesIdRosterRouteImport
+      parentRoute: typeof ApiPublicLeaguesIdRoute
+    }
   }
 }
 
+interface ApiPublicEventsRouteChildren {
+  ApiPublicEventsIdRoute: typeof ApiPublicEventsIdRoute
+}
+
+const ApiPublicEventsRouteChildren: ApiPublicEventsRouteChildren = {
+  ApiPublicEventsIdRoute: ApiPublicEventsIdRoute,
+}
+
+const ApiPublicEventsRouteWithChildren = ApiPublicEventsRoute._addFileChildren(
+  ApiPublicEventsRouteChildren,
+)
+
+interface ApiPublicLeaguesIdRouteChildren {
+  ApiPublicLeaguesIdRosterRoute: typeof ApiPublicLeaguesIdRosterRoute
+}
+
+const ApiPublicLeaguesIdRouteChildren: ApiPublicLeaguesIdRouteChildren = {
+  ApiPublicLeaguesIdRosterRoute: ApiPublicLeaguesIdRosterRoute,
+}
+
+const ApiPublicLeaguesIdRouteWithChildren =
+  ApiPublicLeaguesIdRoute._addFileChildren(ApiPublicLeaguesIdRouteChildren)
+
+interface ApiPublicLeaguesRouteChildren {
+  ApiPublicLeaguesIdRoute: typeof ApiPublicLeaguesIdRouteWithChildren
+  ApiPublicLeaguesJoinRoute: typeof ApiPublicLeaguesJoinRoute
+}
+
+const ApiPublicLeaguesRouteChildren: ApiPublicLeaguesRouteChildren = {
+  ApiPublicLeaguesIdRoute: ApiPublicLeaguesIdRouteWithChildren,
+  ApiPublicLeaguesJoinRoute: ApiPublicLeaguesJoinRoute,
+}
+
+const ApiPublicLeaguesRouteWithChildren =
+  ApiPublicLeaguesRoute._addFileChildren(ApiPublicLeaguesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicDriversRoute: ApiPublicDriversRoute,
+  ApiPublicEventsRoute: ApiPublicEventsRouteWithChildren,
+  ApiPublicLeaguesRoute: ApiPublicLeaguesRouteWithChildren,
+  ApiPublicNewsRoute: ApiPublicNewsRoute,
+  ApiPublicPaddockRoute: ApiPublicPaddockRoute,
+  ApiPublicProfileRoute: ApiPublicProfileRoute,
+  ApiPublicRulesRoute: ApiPublicRulesRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicHooksSyncRoute: ApiPublicHooksSyncRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

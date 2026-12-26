@@ -10,19 +10,19 @@ interface ButtonProps extends PressableProps {
   children: string;
 }
 
-const baseStyles = "min-h-[44px] items-center justify-center rounded-control px-4 py-3";
+const baseStyles = "min-h-[50px] items-center justify-center rounded-control px-4 py-3";
 
 // Tinted pressed state stops at 18% in dark mode: the label falls under 4.5:1 on a card beyond that.
 const variantStyles = {
   default: "bg-primary active:bg-primary/90",
-  tinted: "bg-primary/15 active:bg-primary/20 dark:active:bg-primary/[0.18]",
+  tinted: "bg-secondary active:bg-secondary/70",
   ghost: "active:bg-secondary",
 };
 
 const textVariantStyles = {
-  default: "font-semibold text-primary-foreground",
-  tinted: "font-semibold text-primary",
-  ghost: "text-primary",
+  default: "font-displaybold text-lg uppercase tracking-wide text-primary-foreground",
+  tinted: "font-displaybold text-lg uppercase tracking-wide text-foreground",
+  ghost: "font-bodysemi text-foreground",
 };
 
 export function Button({ variant = "default", children, className, ...props }: ButtonProps) {

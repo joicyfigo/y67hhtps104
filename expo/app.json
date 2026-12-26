@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Pitwall Fantasy",
+    "name": "PitWall",
     "slug": "p620ada8614254cdeb57539146dd010f2",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon-pitwall.png",
+    "userInterfaceStyle": "dark",
     "scheme": "p620ada8614254cdeb57539146dd010f2",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -28,6 +32,7 @@
     ],
     "android": {
       "package": "app.pitwallfantasy.fxd7nx"
-    }
+    },
+    "backgroundColor": "#0b0b0d"
   }
 }
