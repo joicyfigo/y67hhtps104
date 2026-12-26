@@ -1420,7 +1420,7 @@
     "src/lib/league-errors.ts": "sha256:f20344b8e9d47c49ee015740a5f9c370f6e80b52675a10fb9a0dea181bad550c",
     "src/lib/leagues.server.ts": "sha256:6c91b97d7cd7a881b7db1105d668064acd3ee12d5b5167f59375b93c26deba4c",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
-    "src/lib/sync/f1.server.ts": "sha256:fc999a67ef401388a8295185f5bd30dee6b64cc222f2ef99e093e055b9170929",
+    "src/lib/sync/f1.server.ts": "sha256:a75c4657121444cf4f00e13cad34541caabb985aa07e99b2a0e961e62603d49a",
     "src/lib/sync/http.server.ts": "sha256:612412063daa77202091821ae30266ffb61dfcdc3f332298df8363a408976610",
     "src/lib/sync/motogp.server.ts": "sha256:90ec2a2313a62262b196c8eee9dde38d112dba3b90bc104ffed0de4bd856b01e",
     "src/lib/sync/news.server.ts": "sha256:5b05c041bf9bacd37c39a2442af7bf47c86da7d5fc7126e87074dc6b9c940ec1",
