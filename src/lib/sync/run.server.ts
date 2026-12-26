@@ -2,7 +2,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { fantasyPoints, type SessionKind } from "@/lib/fantasy/scoring";
 
 import { fetchF1Calendar, fetchF1Results } from "./f1.server";
-import { fetchMotoGpEvents, fetchMotoGpResults, fetchMotoGpSessions } from "./motogp.server";
+import { fetchMotoGpEvents, fetchMotoGpResults, fetchMotoGpSessions, MOTOGP_CLASSES } from "./motogp.server";
+import { fetchNascarCalendar, fetchNascarResults } from "./nascar.server";
 import { fetchNews } from "./news.server";
 import type { ProviderEvent, ProviderResult, ProviderSession } from "./types";
 
@@ -82,17 +83,27 @@ async function syncF1Calendar(now: Date): Promise<void> {
   }
 }
 
-async function syncMotoGpCalendar(now: Date, refreshEvents: boolean, maxEvents: number): Promise<void> {
-  if (refreshEvents) {
-    const events = await fetchMotoGpEvents([now.getUTCFullYear(), now.getUTCFullYear() + 1]);
-    await saveCalendar("motogp", events, []);
+async function syncNascarCalendar(now: Date): Promise<void> {
+  for (const year of [now.getUTCFullYear(), now.getUTCFullYear() + 1]) {
+    const { events, sessions } = await fetchNascarCalendar(year);
+    await saveCalendar("nascar", events, sessions);
   }
+}
+
+/** One Grand Prix calendar serves MotoGP, Moto2 and Moto3: the same events, each class with its own sessions. */
+async function syncMotoGpEvents(now: Date): Promise<void> {
+  const events = await fetchMotoGpEvents([now.getUTCFullYear(), now.getUTCFullYear() + 1]);
+  for (const seriesId of Object.keys(MOTOGP_CLASSES)) await saveCalendar(seriesId, events, []);
+}
+
+async function syncMotoGpSessions(now: Date, seriesId: string, maxEvents: number): Promise<void> {
   // Session times are published event by event: ask for the ones we lack, a few per run.
-  const checks = (await readState<Record<string, string>>("motogp_session_checks")) ?? {};
+  const stateKey = `${seriesId}_session_checks`;
+  const checks = (await readState<Record<string, string>>(stateKey)) ?? {};
   const { data: events, error } = await supabaseAdmin
     .from("events")
     .select("id, external_id, starts_at, ends_at, sessions(id)")
-    .eq("series_id", "motogp")
+    .eq("series_id", seriesId)
     .order("starts_at", { ascending: true });
   if (error) throw error;
   let fetched = 0;
@@ -107,12 +118,18 @@ async function syncMotoGpCalendar(now: Date, refreshEvents: boolean, maxEvents: 
       ? age > (over || startsIn < 14 * 24 * HOUR ? 6 * HOUR : 48 * HOUR)
       : !over && startsIn < 7 * 24 * HOUR && age > 12 * HOUR;
     if (!due) continue;
-    const sessions = await fetchMotoGpSessions(event.external_id);
-    await saveCalendar("motogp", [], sessions);
+    const sessions = await fetchMotoGpSessions(event.external_id, MOTOGP_CLASSES[seriesId] ?? seriesId);
+    await saveCalendar(seriesId, [], sessions);
     checks[event.external_id] = now.toISOString();
     fetched++;
   }
-  if (fetched > 0) await writeState("motogp_session_checks", checks);
+  if (fetched > 0) await writeState(stateKey, checks);
+}
+
+function fetchResults(seriesId: string, externalId: string): Promise<ProviderResult[]> {
+  if (seriesId === "f1") return fetchF1Results(externalId);
+  if (seriesId === "nascar") return fetchNascarResults(externalId);
+  return fetchMotoGpResults(externalId);
 }
 
 async function saveResults(
@@ -199,8 +216,7 @@ async function scorePending(now: Date, max: number, report: SyncReport): Promise
     const age = now.getTime() - Date.parse(session.starts_at);
     if (age < WAIT_AFTER_START[session.kind as SessionKind]) continue;
     try {
-      const results =
-        session.series_id === "f1" ? await fetchF1Results(session.external_id) : await fetchMotoGpResults(session.external_id);
+      const results = await fetchResults(session.series_id, session.external_id);
       if (results.length === 0) {
         if (age > GIVE_UP_AFTER) {
           await supabaseAdmin.from("sessions").update({ scored_at: now.toISOString() }).eq("id", session.id);
@@ -270,14 +286,23 @@ export async function runSync(maxSessions: number): Promise<SyncReport> {
       report.calendars.push("f1");
     });
   }
-  const motoGpEventsDue = due("motogp");
-  await step("motogp calendar", async () => {
-    await syncMotoGpCalendar(now, motoGpEventsDue, 5);
-    if (motoGpEventsDue) {
-      calendars["motogp"] = now.toISOString();
+  if (due("nascar")) {
+    await step("nascar calendar", async () => {
+      await syncNascarCalendar(now);
+      calendars["nascar"] = now.toISOString();
+      report.calendars.push("nascar");
+    });
+  }
+  if (due("grandprix")) {
+    await step("motogp calendar", async () => {
+      await syncMotoGpEvents(now);
+      calendars["grandprix"] = now.toISOString();
       report.calendars.push("motogp");
-    }
-  });
+    });
+  }
+  for (const seriesId of Object.keys(MOTOGP_CLASSES)) {
+    await step(`${seriesId} sessions`, () => syncMotoGpSessions(now, seriesId, seriesId === "motogp" ? 5 : 3));
+  }
   await writeState("calendars", calendars);
 
   await step("results", () => scorePending(now, maxSessions, report));

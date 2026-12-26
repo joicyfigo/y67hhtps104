@@ -28,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "react-native-webgpu"
     ],
     "android": {
       "package": "app.pitwallfantasy.fxd7nx"

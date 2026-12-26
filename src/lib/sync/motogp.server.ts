@@ -41,7 +41,16 @@ const CONSTRUCTOR_COLORS: Record<string, string> = {
   KTM: "FF6A00",
   Yamaha: "2D6BFF",
   Honda: "E8E8E8",
+  Kalex: "19B6A4",
+  Boscoscuro: "F2C200",
+  Forward: "5B6CFF",
+  CFMOTO: "00B3C7",
+  Husqvarna: "F4F1E8",
+  GASGAS: "D4002A",
 };
+
+/** The classes that race at a Grand Prix, by the series id they are stored under. */
+export const MOTOGP_CLASSES: Record<string, string> = { motogp: "motogp", moto2: "moto2", moto3: "moto3" };
 
 function titleCase(value: string): string {
   return value
@@ -92,9 +101,9 @@ function mapSession(eventId: string, session: MgpSession): ProviderSession | nul
   }
 }
 
-export async function fetchMotoGpSessions(eventId: string): Promise<ProviderSession[]> {
+export async function fetchMotoGpSessions(eventId: string, className = "motogp"): Promise<ProviderSession[]> {
   const categories = await getJson<MgpCategory[]>(`${BASE}/categories?eventUuid=${eventId}`);
-  const top = categories.find((c) => c.name.toLowerCase().startsWith("motogp"));
+  const top = categories.find((c) => c.name.toLowerCase().startsWith(className));
   if (!top) return [];
   const sessions = await getJson<MgpSession[]>(`${BASE}/sessions?eventUuid=${eventId}&categoryUuid=${top.id}`);
   return sessions.map((s) => mapSession(eventId, s)).filter((s): s is ProviderSession => s !== null);
