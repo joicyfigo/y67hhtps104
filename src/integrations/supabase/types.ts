@@ -120,6 +120,8 @@ export type Database = {
         Row: {
           captain_driver_id: string | null
           captain_since: string | null
+          constructor_id: string | null
+          constructor_since: string | null
           created_at: string
           id: string
           league_id: string
@@ -131,6 +133,8 @@ export type Database = {
         Insert: {
           captain_driver_id?: string | null
           captain_since?: string | null
+          constructor_id?: string | null
+          constructor_since?: string | null
           created_at?: string
           id?: string
           league_id: string
@@ -141,6 +145,8 @@ export type Database = {
         Update: {
           captain_driver_id?: string | null
           captain_since?: string | null
+          constructor_id?: string | null
+          constructor_since?: string | null
           created_at?: string
           id?: string
           league_id?: string
@@ -154,6 +160,13 @@ export type Database = {
             columns: ["captain_driver_id"]
             isOneToOne: false
             referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "league_members_constructor_id_fkey"
+            columns: ["constructor_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
             referencedColumns: ["id"]
           },
           {
@@ -179,6 +192,7 @@ export type Database = {
           id: string
           name: string
           owner_id: string
+          series_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -187,6 +201,7 @@ export type Database = {
           id?: string
           name: string
           owner_id: string
+          series_id?: string | null
         }
         Update: {
           code?: string
@@ -194,8 +209,17 @@ export type Database = {
           id?: string
           name?: string
           owner_id?: string
+          series_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "leagues_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "series"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       member_scores: {
         Row: {
@@ -246,6 +270,56 @@ export type Database = {
             columns: ["session_id"]
             isOneToOne: false
             referencedRelation: "sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_team_scores: {
+        Row: {
+          created_at: string
+          id: string
+          member_id: string
+          points: number
+          session_id: string
+          team_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          member_id: string
+          points: number
+          session_id: string
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          member_id?: string
+          points?: number
+          session_id?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_team_scores_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "league_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_team_scores_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_team_scores_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
             referencedColumns: ["id"]
           },
         ]
@@ -479,13 +553,60 @@ export type Database = {
         }
         Relationships: []
       }
+      teams: {
+        Row: {
+          active: boolean
+          color: string
+          id: string
+          name: string
+          price: number
+          season_points: number
+          series_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          color?: string
+          id?: string
+          name: string
+          price?: number
+          season_points?: number
+          series_id: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          color?: string
+          id?: string
+          name?: string
+          price?: number
+          season_points?: number
+          series_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teams_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "series"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       create_league: {
-        Args: { p_name: string; p_team_color: string; p_team_name: string }
+        Args: {
+          p_name: string
+          p_series_id: string
+          p_team_color: string
+          p_team_name: string
+        }
         Returns: string
       }
       join_league: {
@@ -497,6 +618,7 @@ export type Database = {
         Returns: {
           display_name: string
           driver_count: number
+          has_team: boolean
           last_points: number
           member_id: string
           team_color: string
@@ -507,11 +629,12 @@ export type Database = {
       }
       leave_league: { Args: { p_league_id: string }; Returns: undefined }
       recompute_prices: { Args: { p_series_id: string }; Returns: undefined }
-      save_roster: {
+      save_lineup: {
         Args: {
           p_captain_id: string
           p_driver_ids: string[]
           p_member_id: string
+          p_team_id: string
         }
         Returns: undefined
       }

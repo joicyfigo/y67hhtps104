@@ -8,6 +8,13 @@
       "when": 1798319636140,
       "tag": "0000_pitwall_fantasy_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798442866087,
+      "tag": "0001_teams_and_series_leagues",
+      "breakpoints": true
     }
   ]
 }
