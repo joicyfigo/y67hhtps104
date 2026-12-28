@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "PitWall: Fantasy Formula 1",
+        "subtitle": "Leghe con amici, mercato e pun",
+        "description": "Costruisci la tua scuderia e sfida i tuoi amici gara dopo gara.\n\nPitWall è il fantasy game pensato per chi vive i weekend di corsa dal primo all'ultimo giro. Crea una lega privata, condividi il codice invito e scopri chi sa scegliere meglio.\n\nTre mosse. Poi si corre.\nSpendi i crediti sul mercato, forma la tua scuderia e scegli il tuo capitano: il suo punteggio vale doppio.\n\nSegui ogni sessione\nControlla i punti fanta di ogni evento, la tabella punti e il tuo budget rimasto. Nella classifica della lega vedi subito come stai andando rispetto agli altri.\n\nResta aggiornato\nLa sezione Notizie ti porta le novità in diretta, così non perdi nessun dettaglio prima di fare le tue scelte.\n\nIl tuo profilo, i tuoi dati\nScegli il nome che i tuoi amici vedranno. Nella schermata Privacy trovi come usiamo i tuoi dati.\n\nScarica PitWall, invita i tuoi amici e accendi i motori.",
+        "keywords": [
+          "fanta",
+          "scuderia",
+          "gare",
+          "classifica",
+          "piloti",
+          "campionato",
+          "sfida",
+          "punti",
+          "capitano",
+          "corse"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "PitWall: Fantasy Formula 1",
+        "shortDescription": "Crea la tua scuderia, sfida gli amici in lega e scala la classifica fanta.",
+        "fullDescription": "PitWall è un gioco fantasy per gli appassionati di motorsport che vogliono trasformare ogni gara in una sfida con gli amici. Costruisci la tua scuderia, gestisci i crediti e scopri weekend dopo weekend chi è il miglior stratega del gruppo.\n\nCome si gioca\nSono sufficienti tre mosse. Entri nel mercato, scegli i tuoi piloti con il budget a disposizione e nomini un capitano: i suoi punti contano il doppio. Poi non resta che aspettare il via e seguire la corsa.\n\nLeghe private con gli amici\nCrea una lega, dalle un nome e condividi il codice invito. Chi entra costruisce la propria scuderia e compete nella classifica comune. Nella pagina della lega trovi il budget speso, i punteggi e le ultime sessioni disputate.\n\nPunti fanta sempre chiari\nOgni evento mostra il dettaglio dei punti ottenuti dalla tua formazione. La tabella punti nelle regole spiega come si guadagna ogni bonus, così puoi pianificare le scelte con calma.\n\nNotizie in diretta\nUna sezione dedicata raccoglie gli aggiornamenti più recenti. Basta tirare giù per aggiornare e avere sotto mano le informazioni utili prima di cambiare formazione.\n\nProfilo e privacy\nPuoi decidere con quale nome comparire davanti agli amici. L'accesso avviene tramite email, e una pagina dedicata spiega in modo trasparente come vengono usati i dati personali.\n\nScarica l'app, invita il tuo gruppo e accendi i motori: la prossima gara è l'occasione giusta per iniziare."
+      }
+    }
+  }
+}
