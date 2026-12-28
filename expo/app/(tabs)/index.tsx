@@ -164,7 +164,7 @@ export default function PaddockScreen() {
             {data.leagues.length === 0 ? (
               <View className="gap-item rounded-card bg-card p-inset">
                 <Text className="font-body text-[17px] leading-[22px] text-foreground">
-                  Crea una lega privata, invita gli amici con un codice e schiera sei piloti con 100 crediti.
+                  Crea una lega privata, invita gli amici con un codice e schiera 4 piloti e una scuderia con 100 crediti.
                 </Text>
                 <Button onPress={() => router.push(data.signedIn ? "/nuova-lega" : "/accedi")}>
                   {data.signedIn ? "Crea o entra in una lega" : "Accedi per giocare"}

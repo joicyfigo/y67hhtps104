@@ -25,6 +25,12 @@
           "teamColor": {
             "type": "string",
             "pattern": "^[0-9A-Fa-f]{6}$"
+          },
+          "seriesId": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1334,7 +1340,7 @@
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "driverIds": {
-            "maxItems": 6,
+            "maxItems": 4,
             "type": "array",
             "items": {
               "type": "string",
@@ -1343,6 +1349,18 @@
             }
           },
           "captainId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "teamId": {
             "anyOf": [
               {
                 "type": "string",
@@ -1416,23 +1434,24 @@
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/pitwall.ts": "sha256:ba5189c5a43db6ae3874cbb74f04f6c90fbce9b8c738e6f5e5b4d43a99a7f300",
-    "src/lib/fantasy/scoring.ts": "sha256:bf24d0fdd90ee62e5fb4d3580a383a1cbe76f79bb4a7269fcf9ea3f2026dcc23",
-    "src/lib/league-errors.ts": "sha256:f20344b8e9d47c49ee015740a5f9c370f6e80b52675a10fb9a0dea181bad550c",
+    "src/lib/fantasy/scoring.ts": "sha256:74f69116778c8767c30d1182e9c97fd28e8fa8d5dad65a8199ea9bfa16ff8630",
+    "src/lib/league-errors.ts": "sha256:b82939da73c427c5d7261853795350067999097c81d9b1f66e119c3c121a2ac7",
     "src/lib/leagues.server.ts": "sha256:6c91b97d7cd7a881b7db1105d668064acd3ee12d5b5167f59375b93c26deba4c",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/sync/f1.server.ts": "sha256:a75c4657121444cf4f00e13cad34541caabb985aa07e99b2a0e961e62603d49a",
     "src/lib/sync/http.server.ts": "sha256:612412063daa77202091821ae30266ffb61dfcdc3f332298df8363a408976610",
-    "src/lib/sync/motogp.server.ts": "sha256:90ec2a2313a62262b196c8eee9dde38d112dba3b90bc104ffed0de4bd856b01e",
+    "src/lib/sync/motogp.server.ts": "sha256:73beeb8d426776793bdb5637d83aae68c87d48784c7ed98ead57ecd4256112fa",
+    "src/lib/sync/nascar.server.ts": "sha256:7e212bc94bc14c0d7cfc4ad7ecc46585b984e8ab07c9496839404a57e128cc00",
     "src/lib/sync/news.server.ts": "sha256:5b05c041bf9bacd37c39a2442af7bf47c86da7d5fc7126e87074dc6b9c940ec1",
-    "src/lib/sync/run.server.ts": "sha256:8710bf30a7615fa594069d1e267b6c196eacbeb6c4b09cc026504d444f008691",
+    "src/lib/sync/run.server.ts": "sha256:057ba40a1da98ce3c192eac6e9fd4bdb6936ea0e4f43068356757515b33799f6",
     "src/routes/api/public/drivers.ts": "sha256:b0abd8aa2e88cdb9e3e26c3ed1ee76f32a559f88c138255de7dece9ab6323168",
     "src/routes/api/public/events.$id.ts": "sha256:952f9133117ce35dd63a8ed1792724c31bbfce8618d0aca1fda889cdad808f91",
     "src/routes/api/public/events.ts": "sha256:d7279a53739149240970d6b7515d973072e5213531ed6e8d5f34a5a4dfea81c9",
     "src/routes/api/public/hooks/sync.ts": "sha256:65f2957e502b1ab5777d522601cd00a281a2d3346188f527dba4e59816b20b50",
-    "src/routes/api/public/leagues.$id.roster.ts": "sha256:2d0c4dcad07562618e75f3ad92f489514f272a8beb039775aec1b035ea268ce1",
+    "src/routes/api/public/leagues.$id.roster.ts": "sha256:b617e7c9c634831459b2f94aa2a5bced47d24e44327556213a9f6aa54b452be4",
     "src/routes/api/public/leagues.$id.ts": "sha256:85ade129dba32d9f0f182514142bc461478f4e8737ab4c2e36eeda0f94dd4a61",
     "src/routes/api/public/leagues.join.ts": "sha256:a8d95ad78e359267f06679f356c50f016282c3c03b4c52d56c5d615d0ec0dc86",
-    "src/routes/api/public/leagues.ts": "sha256:d0e5905fdb5d0786a9b28a0afb7ec0e4e2d7259bae57b7a76c36bd24d91df42e",
+    "src/routes/api/public/leagues.ts": "sha256:7ee7d58c9db388534025b11c3e9ef60e56c985214716c5e81ad87034dc33fd40",
     "src/routes/api/public/news.ts": "sha256:2807574bea39894ca37171d7176b27a33a80a501723cdd983872daecd7f9fcae",
     "src/routes/api/public/paddock.ts": "sha256:5f33bd45c4a0eb19ba993968ef826709ab48f8b0429b26c6cd02ab489b116bde",
     "src/routes/api/public/profile.ts": "sha256:0347fc978c47d160198634b0c55ecf76e5cd7eee28fe95e9a3fe99c5e8e4df2f",

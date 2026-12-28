@@ -2,7 +2,7 @@
 export type SessionKind = "practice" | "qualifying" | "sprint" | "race";
 
 export const BUDGET = 100;
-export const ROSTER_SIZE = 6;
+export const ROSTER_SIZE = 4;
 export const CAPTAIN_MULTIPLIER = 2;
 
 export const POINTS_TABLE: Record<SessionKind, readonly number[]> = {

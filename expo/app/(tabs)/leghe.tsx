@@ -28,7 +28,7 @@ function SignedOut() {
         <StartLights size={20} lit />
         <Text className="font-display text-[34px] uppercase leading-[40px] text-foreground">Sfida i tuoi amici</Text>
         <Text className="font-body text-[17px] leading-[24px] text-muted-foreground">
-          Crea una lega privata, condividi il codice e scegli sei piloti. I punti arrivano da soli dopo ogni sessione: prove
+          Crea una lega privata, condividi il codice e scegli 4 piloti e una scuderia. I punti arrivano da soli dopo ogni sessione: prove
           libere, qualifiche, sprint e gara.
         </Text>
         <Button onPress={() => router.push("/accedi")}>Accedi o registrati</Button>

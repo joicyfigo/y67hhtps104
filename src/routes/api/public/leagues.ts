@@ -20,6 +20,8 @@ export const Route = createFileRoute("/api/public/leagues")({
           name: z.string().trim().min(2).max(40),
           teamName: z.string().trim().min(2).max(30),
           teamColor: TeamColorInput,
+          // The championship the league plays; left out or null, it is open to all of them.
+          seriesId: z.string().nullable().optional(),
         }),
         output: z.object({ id: z.uuid() }),
         handler: async ({ input, supabase }) => {
@@ -27,6 +29,7 @@ export const Route = createFileRoute("/api/public/leagues")({
             p_name: input.name,
             p_team_name: input.teamName,
             p_team_color: input.teamColor,
+            p_series_id: (input.seriesId ?? null) as string,
           });
           if (error) throw leagueError(error);
           return { id: data };

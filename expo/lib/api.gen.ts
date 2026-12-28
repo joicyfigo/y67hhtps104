@@ -39,6 +39,7 @@ export interface CreateLeagueInput {
   name: string;
   teamName: string;
   teamColor: string;
+  seriesId?: string | null;
 }
 export interface CreateLeagueOutput {
   id: string;
@@ -341,10 +342,11 @@ export function listNews(input: ListNewsInput = {}): Promise<ListNewsOutput> {
 export interface SaveRosterInput {
   id: string;
   /**
-   * @maxItems 6
+   * @maxItems 4
    */
   driverIds: string[];
   captainId: string | null;
+  teamId?: string | null;
 }
 export interface SaveRosterOutput {
   ok: boolean;
