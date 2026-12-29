@@ -1,15 +1,17 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { FlatList, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Chip, Icon, LoadFailed, NumberPlate, SkeletonRows } from "@/components/pw/Parts";
+import { DriverCard, HelmetArt } from "@/components/pw/FantasyCard";
+import { Chip, Icon, LoadFailed, SkeletonRows } from "@/components/pw/Parts";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError, getLeague, listDrivers, saveRoster } from "@/lib/api.gen";
 import { credits } from "@/lib/format";
 import { success, tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { seriesInfo } from "@/lib/series";
 import { fonts, useThemeColors } from "@/lib/theme";
 import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
@@ -41,7 +43,7 @@ export default function MarketScreen() {
 
   const selected = picked ?? [];
   const budget = data?.market.budget ?? 100;
-  const rosterSize = data?.market.rosterSize ?? 6;
+  const rosterSize = data?.market.rosterSize ?? 4;
   const all = useMemo(() => {
     if (!data) return [];
     // A driver already in the team stays listed even when no longer on the market.
@@ -100,12 +102,31 @@ export default function MarketScreen() {
             <Text className="font-body text-[15px] leading-[21px] text-muted-foreground">
               Scegli fino a {rosterSize} piloti con {budget} crediti. Il capitano raddoppia i suoi punti.
             </Text>
-            <View className="flex-row gap-stack">
+            {selected.length > 0 ? (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={{ marginHorizontal: -20 }}
+                contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
+              >
+                {all
+                  .filter((d) => selected.includes(d.id))
+                  .map((d) => (
+                    <DriverCard key={d.id} driver={d} captain={captain === d.id} width={128} />
+                  ))}
+              </ScrollView>
+            ) : null}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={{ marginHorizontal: -20 }}
+              contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
+            >
               <Chip label="Tutti" selected={seriesId === null} onPress={() => setSeriesId(null)} />
               {(data?.market.series ?? []).map((series) => (
                 <Chip key={series.id} label={series.name} selected={seriesId === series.id} onPress={() => setSeriesId(series.id)} />
               ))}
-            </View>
+            </ScrollView>
             {api.loading ? <SkeletonRows count={7} height={60} /> : undefined}
             {api.failed ? <LoadFailed what="il mercato" onRetry={() => void api.reload()} /> : undefined}
           </View>
@@ -125,13 +146,13 @@ export default function MarketScreen() {
                 className="min-h-[64px] flex-1 flex-row items-center gap-item active:opacity-70"
                 style={{ opacity: tooDear ? 0.45 : 1 }}
               >
-                <NumberPlate color={item.teamColor} label={item.number !== null ? String(item.number) : item.shortCode} />
+                <HelmetArt color={item.teamColor} seed={item.id} size={44} />
                 <View className="flex-1">
                   <Text numberOfLines={1} className="font-bodysemi text-[17px] text-foreground">
                     {item.fullName}
                   </Text>
                   <Text numberOfLines={1} className="font-body text-[13px] text-muted-foreground">
-                    {item.seriesId === "f1" ? "F1" : "MotoGP"} · {item.teamName} · {item.seasonPoints} pt
+                    {seriesInfo(item.seriesId).name} · {item.teamName} · {item.seasonPoints} pt
                   </Text>
                 </View>
                 <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.foreground, fontVariant: ["tabular-nums"] }}>

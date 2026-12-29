@@ -4,6 +4,8 @@ import { RefreshControl, ScrollView, Share, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
+import { DriverCard } from "@/components/pw/FantasyCard";
+import { TiltCard } from "@/components/pw/TiltCard";
 import { Icon, LoadFailed, NumberPlate, PressRow, SeriesPlate, SkeletonRows } from "@/components/pw/Parts";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
@@ -23,6 +25,7 @@ export default function LeagueScreen() {
   const [memberId, setMemberId] = useState<string | null>(null);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [gridWidth, setGridWidth] = useState(0);
   const api = useApi(() => getLeague(memberId ? { id, memberId } : { id }), `${id}-${memberId ?? "io"}`);
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -179,40 +182,17 @@ export default function LeagueScreen() {
                   </Text>
                 </View>
               ) : (
-                <View className="mt-item">
-                  {league.team.drivers.map((driver, index, all) => (
-                    <View key={driver.id}>
-                      <View
-                        className="min-h-[60px] flex-row items-center gap-item py-stack"
-                        accessible
-                        accessibilityLabel={`${driver.fullName}${driver.isCaptain ? ", capitano" : ""}, ${driver.earned} punti`}
-                      >
-                        <NumberPlate color={driver.teamColor} label={driver.number !== null ? String(driver.number) : driver.shortCode} />
-                        <View className="flex-1">
-                          <View className="flex-row items-center gap-stack">
-                            <Text numberOfLines={1} className="shrink font-bodysemi text-[17px] text-foreground">
-                              {driver.fullName}
-                            </Text>
-                            {driver.isCaptain ? (
-                              <View className="rounded-[6px] bg-primary px-[6px] py-[1px]">
-                                <Text className="font-display text-[13px] text-primary-foreground">C ×2</Text>
-                              </View>
-                            ) : null}
-                          </View>
-                          <View className="mt-[2px] flex-row items-center gap-stack">
-                            <SeriesPlate seriesId={driver.seriesId} />
-                            <Text numberOfLines={1} className="flex-1 font-body text-[13px] text-muted-foreground">
-                              {credits(driver.price)} crediti
-                            </Text>
-                          </View>
-                        </View>
-                        <Text className={cn("font-display text-[24px]", driver.earned < 0 ? "text-destructive" : "text-foreground")}>
-                          {driver.earned}
-                        </Text>
-                      </View>
-                      {index < all.length - 1 ? <View className="h-hairline bg-border" /> : null}
-                    </View>
-                  ))}
+                <View
+                  className="mt-inset flex-row flex-wrap gap-item"
+                  onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}
+                >
+                  {gridWidth > 0
+                    ? league.team.drivers.map((driver) => (
+                        <TiltCard key={driver.id}>
+                          <DriverCard driver={driver} points={driver.earned} captain={driver.isCaptain} width={Math.floor((gridWidth - 12) / 2)} />
+                        </TiltCard>
+                      ))
+                    : null}
                 </View>
               )}
 

@@ -1,12 +1,13 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { FlatList, RefreshControl, Text, View } from "react-native";
+import { FlatList, RefreshControl, ScrollView, Text, View } from "react-native";
 
 import { SegmentedControl } from "@/components/native";
 import { Chevron, Chip, LoadFailed, PressRow, SeriesPlate, SkeletonRows } from "@/components/pw/Parts";
 import { listEvents } from "@/lib/api.gen";
 import { dateRange, dayAndMonth } from "@/lib/format";
 import { readable } from "@/lib/layout";
+import { SERIES_ORDER, seriesInfo } from "@/lib/series";
 import { useTabPadding } from "@/lib/screen";
 import { useThemeColors } from "@/lib/theme";
 import { useApi } from "@/lib/use-api";
@@ -41,11 +42,17 @@ export default function RacesScreen() {
             value={scope}
             onChange={setScope}
           />
-          <View className="flex-row gap-stack">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={{ marginHorizontal: -20 }}
+            contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
+          >
             <Chip label="Tutte" selected={seriesId === null} onPress={() => setSeriesId(null)} />
-            <Chip label="Formula 1" selected={seriesId === "f1"} onPress={() => setSeriesId("f1")} />
-            <Chip label="MotoGP" selected={seriesId === "motogp"} onPress={() => setSeriesId("motogp")} />
-          </View>
+            {SERIES_ORDER.map((series) => (
+              <Chip key={series} label={seriesInfo(series).name} selected={seriesId === series} onPress={() => setSeriesId(series)} />
+            ))}
+          </ScrollView>
           {api.loading ? <SkeletonRows count={6} height={72} /> : undefined}
           {api.failed ? <LoadFailed what="il calendario" onRetry={() => void api.reload()} /> : undefined}
         </View>

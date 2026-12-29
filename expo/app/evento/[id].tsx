@@ -3,6 +3,7 @@ import { useState } from "react";
 import { FlatList, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Podium } from "@/components/pw/Podium";
 import { Chip, LoadFailed, NumberPlate, SeriesPlate, SkeletonRows } from "@/components/pw/Parts";
 import { getEvent } from "@/lib/api.gen";
 import { dateRange, sessionTime, signed } from "@/lib/format";
@@ -20,6 +21,7 @@ export default function EventScreen() {
   // Opens on the newest session that has a result, else the first to come.
   const fallback = [...sessions].reverse().find((s) => s.hasResults) ?? sessions[0];
   const session = sessions.find((s) => s.id === picked) ?? fallback;
+  const top = (session?.results ?? []).filter((row) => row.classified && row.position !== null && row.position <= 3);
 
   return (
     <FlatList
@@ -58,6 +60,14 @@ export default function EventScreen() {
                 ))}
               </ScrollView>
             )}
+            {session && top.length === 3 ? (
+              <View className="mt-inset">
+                <Podium
+                  key={session.id}
+                  places={top.map((row) => ({ position: row.position ?? 0, shortCode: row.shortCode, teamColor: row.teamColor, points: row.points }))}
+                />
+              </View>
+            ) : null}
             {session ? (
               <View className="mt-stack flex-row items-end justify-between">
                 <Text className="font-bodymed text-[15px] text-foreground">{sessionTime(session.startsAt)}</Text>

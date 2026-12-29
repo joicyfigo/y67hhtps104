@@ -6,6 +6,7 @@ import type { SFSymbol } from "sf-symbols-typescript";
 
 import { Button } from "@/components/ui/Button";
 import { tempo } from "@/lib/motion";
+import { seriesInfo } from "@/lib/series";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -14,9 +15,9 @@ import { StartLights } from "./StartLights";
 
 /** The series a row belongs to, as a small plate. */
 export function SeriesPlate({ seriesId }: { seriesId: string }) {
-  const label = seriesId === "f1" ? "F1" : seriesId === "motogp" ? "MOTOGP" : seriesId.toUpperCase();
+  const { label, name } = seriesInfo(seriesId);
   return (
-    <View className="self-start rounded-[6px] bg-foreground px-[7px] py-[2px]">
+    <View accessible accessibilityLabel={name} className="self-start rounded-[6px] bg-foreground px-[7px] py-[2px]">
       <Text className="font-display text-[13px] text-background">{label}</Text>
     </View>
   );

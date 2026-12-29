@@ -1,10 +1,13 @@
+import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { RefreshControl, ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { useNow } from "@/components/native";
 import { Checker } from "@/components/pw/Checker";
+import { GridScene } from "@/components/pw/GridScene";
 import { Chevron, LoadFailed, NumberPlate, PressRow, SectionTitle, SeriesPlate, SkeletonRows } from "@/components/pw/Parts";
+import { Podium } from "@/components/pw/Podium";
 import { SiteBanner } from "@/components/pw/SiteBanner";
 import { StartLights } from "@/components/pw/StartLights";
 import { Ticker } from "@/components/pw/Ticker";
@@ -19,7 +22,7 @@ import { useTabPadding } from "@/lib/screen";
 import { fonts, useThemeColors } from "@/lib/theme";
 import { useApi } from "@/lib/use-api";
 
-const SERIES = ["Formula 1", "MotoGP", "Prove libere", "Qualifiche", "Sprint", "Gara", "Leghe private", "Punti automatici"];
+const SERIES = ["Formula 1", "MotoGP", "Moto2", "Moto3", "NASCAR Cup", "Prove libere", "Qualifiche", "Sprint", "Gara", "Leghe private", "Punti automatici"];
 
 function Countdown({ to }: { to: string }) {
   const now = useNow("second");
@@ -131,8 +134,18 @@ export default function PaddockScreen() {
         </View>
       </View>
 
+      {/* The grid at night: drag sideways to walk round the car. */}
+      <View className="mt-item">
+        <GridScene style={{ width: "100%", height: 260 }} />
+        <LinearGradient
+          pointerEvents="none"
+          colors={["rgba(11,11,13,0)", colors.background]}
+          style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 72 }}
+        />
+      </View>
+
       {api.loading ? (
-        <View className="mt-group px-margin">
+        <View className="mt-item px-margin">
           <SkeletonRows count={4} height={84} />
         </View>
       ) : api.failed || !data ? (
@@ -142,7 +155,7 @@ export default function PaddockScreen() {
       ) : (
         <>
           <Animated.View entering={enter(0)}>
-            <View className="mt-group px-margin">
+            <View className="px-margin">
               <Hero data={data} />
             </View>
           </Animated.View>
@@ -226,6 +239,9 @@ export default function PaddockScreen() {
                         </Text>
                         <Chevron />
                       </View>
+                      {index === 0 && result.podium.length === 3 ? (
+                        <Podium places={result.podium} />
+                      ) : (
                       <View className="flex-row gap-stack">
                         {result.podium.map((place) => (
                           <View key={place.position} className="flex-1 flex-row items-center gap-stack rounded-control bg-card p-stack">
@@ -239,6 +255,7 @@ export default function PaddockScreen() {
                           </View>
                         ))}
                       </View>
+                      )}
                     </View>
                     {index < data.latest.length - 1 ? <View className="h-hairline bg-border" /> : null}
                   </PressRow>

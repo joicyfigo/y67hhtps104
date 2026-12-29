@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { type StyleProp, type ViewStyle } from "react-native";
+import { type StyleProp, View, type ViewStyle } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import * as THREE from "three/webgpu";
@@ -217,6 +217,8 @@ export function GridScene({ style }: { style?: StyleProp<ViewStyle> }) {
 
   return (
     <GestureDetector gesture={pan}>
+      {/* The caller's size sits on a plain view: the scene fills it. */}
+      <View style={style} collapsable={false}>
       <Scene3D
         label="Una monoposto rossa sulla griglia di partenza, di notte, sotto i cinque semafori"
         poster={require("../../assets/grid-poster.jpg")}
@@ -224,8 +226,9 @@ export function GridScene({ style }: { style?: StyleProp<ViewStyle> }) {
         camera={{ fov: 34, position: [2.8, CAMERA_HEIGHT, 5.4], target: [0, 0.75, -0.6] }}
         setup={setup}
         frame={frame}
-        style={style}
+        style={{ flex: 1 }}
       />
+      </View>
     </GestureDetector>
   );
 }
