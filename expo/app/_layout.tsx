@@ -24,6 +24,7 @@ import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { useSession } from "../lib/auth";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { fonts, navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -65,6 +66,8 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const { session, loading: sessionLoading } = useSession();
+  const signedIn = session !== null;
   const [fontsLoaded, fontError] = useFonts({
     BarlowCondensed_600SemiBold,
     BarlowCondensed_700Bold_Italic,
@@ -87,7 +90,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady || (!fontsLoaded && !fontError)) return null;
+  if (!entranceReady || sessionLoading || (!fontsLoaded && !fontError)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -115,17 +118,22 @@ export default function RootLayout() {
                         ...platformStackOptions,
                       }}
                     >
-                      <Stack.Screen name="(tabs)" />
-                      <Stack.Screen name="lega/[id]" options={{ headerShown: true, title: "LEGA" }} />
-                      <Stack.Screen name="mercato/[id]" options={{ headerShown: true, title: "MERCATO PILOTI" }} />
-                      <Stack.Screen name="evento/[id]" options={{ headerShown: true, title: "EVENTO" }} />
-                      <Stack.Screen name="regole" options={{ headerShown: true, title: "REGOLAMENTO" }} />
+                      {/* The app opens on the sign-in screen: everything else needs an account. */}
+                      <Stack.Protected guard={signedIn}>
+                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen name="lega/[id]" options={{ headerShown: true, title: "LEGA" }} />
+                        <Stack.Screen name="mercato/[id]" options={{ headerShown: true, title: "MERCATO" }} />
+                        <Stack.Screen name="evento/[id]" options={{ headerShown: true, title: "EVENTO" }} />
+                        <Stack.Screen name="regole" options={{ headerShown: true, title: "REGOLAMENTO" }} />
+                        <Stack.Screen
+                          name="nuova-lega"
+                          options={{ headerShown: true, title: "NUOVA SCUDERIA", presentation: "modal" }}
+                        />
+                      </Stack.Protected>
+                      <Stack.Protected guard={!signedIn}>
+                        <Stack.Screen name="accedi" />
+                      </Stack.Protected>
                       <Stack.Screen name="privacy" options={{ headerShown: true, title: "PRIVACY" }} />
-                      <Stack.Screen name="accedi" options={{ headerShown: true, title: "ACCEDI", presentation: "modal" }} />
-                      <Stack.Screen
-                        name="nuova-lega"
-                        options={{ headerShown: true, title: "NUOVA SCUDERIA", presentation: "modal" }}
-                      />
                     </Stack>
                   </LovableApiGate>
                 </ExpandHost>

@@ -24,7 +24,7 @@ export async function readStandings(supabase: Client, leagueId: string, userId: 
 export async function readMyLeagues(supabase: Client, userId: string): Promise<z.input<typeof LeagueSummary>[]> {
   const { data, error } = await supabase
     .from("league_members")
-    .select("team_name, team_color, created_at, leagues(id, name, code)")
+    .select("team_name, team_color, created_at, leagues(id, name, code, series_id)")
     .eq("user_id", userId)
     .order("created_at", { ascending: true });
   if (error) throw error;
@@ -37,6 +37,7 @@ export async function readMyLeagues(supabase: Client, userId: string): Promise<z
       id: row.leagues.id,
       name: row.leagues.name,
       code: row.leagues.code,
+      seriesId: row.leagues.series_id,
       memberCount: standings.length,
       teamName: row.team_name,
       teamColor: row.team_color,

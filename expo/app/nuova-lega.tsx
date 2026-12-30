@@ -4,13 +4,14 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } fro
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
-import { Icon } from "@/components/pw/Parts";
+import { Chip, Icon } from "@/components/pw/Parts";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ApiError, createLeague, joinLeague } from "@/lib/api.gen";
 import { useSession } from "@/lib/auth";
 import { success, tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { SERIES_ORDER, seriesInfo } from "@/lib/series";
 import { useThemeColors } from "@/lib/theme";
 
 const COLORS = ["F5222D", "FF8A00", "FFD60A", "30D158", "32ADE6", "5E5CE6", "FF2D92", "E8E8E8"];
@@ -26,6 +27,8 @@ export default function NewLeagueScreen() {
   const [mode, setMode] = useState<Mode>(params.modo === "entra" ? "entra" : "crea");
   const [leagueName, setLeagueName] = useState("");
   const [code, setCode] = useState("");
+  // The championship the league plays; null is a mixed league, open to all of them.
+  const [seriesId, setSeriesId] = useState<string | null>(null);
   const [teamName, setTeamName] = useState("");
   const [teamColor, setTeamColor] = useState(COLORS[0] ?? "F5222D");
   const [busy, setBusy] = useState(false);
@@ -42,7 +45,7 @@ export default function NewLeagueScreen() {
     try {
       const { id } =
         mode === "crea"
-          ? await createLeague({ name: leagueName.trim(), teamName: teamName.trim(), teamColor })
+          ? await createLeague({ name: leagueName.trim(), teamName: teamName.trim(), teamColor, seriesId })
           : await joinLeague({ code: code.replace(/\s+/g, "").toUpperCase(), teamName: teamName.trim(), teamColor });
       success();
       router.replace({ pathname: "/lega/[id]", params: { id } });
@@ -83,6 +86,33 @@ export default function NewLeagueScreen() {
                 onChangeText={setLeagueName}
                 maxLength={40}
               />
+              <Text className="mt-inset font-cond text-[17px] uppercase text-muted-foreground">Campionato</Text>
+              <View accessibilityRole="radiogroup" className="flex-row flex-wrap gap-stack">
+                <Chip
+                  label="Mista"
+                  selected={seriesId === null}
+                  onPress={() => {
+                    tick();
+                    setSeriesId(null);
+                  }}
+                />
+                {SERIES_ORDER.map((series) => (
+                  <Chip
+                    key={series}
+                    label={seriesInfo(series).name}
+                    selected={seriesId === series}
+                    onPress={() => {
+                      tick();
+                      setSeriesId(series);
+                    }}
+                  />
+                ))}
+              </View>
+              <Text className="font-body text-[13px] leading-[18px] text-muted-foreground">
+                {seriesId === null
+                  ? "Mista: ognuno sceglie piloti e scuderia da qualsiasi campionato."
+                  : `Solo ${seriesInfo(seriesId).name}: piloti e scuderia vengono da questo campionato. Non si cambia dopo.`}
+              </Text>
             </>
           ) : (
             <>

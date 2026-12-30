@@ -173,3 +173,54 @@ export function DriverCard({ driver, points, captain = false, width = 156 }: { d
     </View>
   );
 }
+
+export interface FantasyCardTeam {
+  id: string;
+  seriesId: string;
+  name: string;
+  color: string;
+  price: number;
+}
+
+/** The real team in a line-up, as a card the same size as the drivers'. */
+export function TeamCard({ team, points, width = 156 }: { team: FantasyCardTeam; points?: number; width?: number }) {
+  const series = seriesInfo(team.seriesId);
+  return (
+    <View
+      accessible
+      accessibilityLabel={`Scuderia ${team.name}, ${series.name}${points !== undefined ? `, ${points} punti` : ""}, ${credits(team.price)} crediti`}
+      style={{ width, aspectRatio: 0.7, borderRadius: 22, overflow: "hidden", backgroundColor: "#17171b", borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(255,255,255,0.16)" }}
+    >
+      <LinearGradient colors={["#0b0b0d", shade(team.color, -0.6), shade(team.color, -0.2)]} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} />
+      <View style={{ position: "absolute", left: 10, top: 10, flexDirection: "row", gap: 6 }}>
+        <View style={{ borderRadius: 6, backgroundColor: "#f5f5f0", paddingHorizontal: 6, paddingVertical: 1, borderLeftWidth: 4, borderLeftColor: series.color }}>
+          <Text allowFontScaling={false} style={{ fontFamily: fonts.display, fontSize: 12, lineHeight: 16, color: "#0b0b0d" }}>
+            {series.label}
+          </Text>
+        </View>
+      </View>
+      <View style={{ position: "absolute", left: 0, right: 0, top: "20%", alignItems: "center" }}>
+        <TeamCrest color={team.color} name={team.name} size={width * 0.58} />
+      </View>
+      <LinearGradient colors={["transparent", "rgba(11,11,13,0.9)"]} style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "46%" }} />
+      <View style={{ position: "absolute", left: 10, right: 10, bottom: 10 }}>
+        <Text allowFontScaling={false} style={{ fontFamily: fonts.body, fontSize: 12, lineHeight: 15, color: "rgba(245,245,240,0.75)" }}>
+          Scuderia
+        </Text>
+        <Text allowFontScaling={false} numberOfLines={2} style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 22, color: "#f5f5f0", textTransform: "uppercase" }}>
+          {team.name}
+        </Text>
+        <View style={{ marginTop: 6, flexDirection: "row", alignItems: "baseline", justifyContent: "space-between" }}>
+          <Text allowFontScaling={false} style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 24, color: points !== undefined && points < 0 ? "#ff6b6b" : "#f5f5f0" }}>
+            {points !== undefined ? `${points} PT` : `${credits(team.price)} CR`}
+          </Text>
+          {points !== undefined ? (
+            <Text allowFontScaling={false} style={{ fontFamily: fonts.body, fontSize: 11, color: "rgba(245,245,240,0.65)" }}>
+              {credits(team.price)} cr
+            </Text>
+          ) : null}
+        </View>
+      </View>
+    </View>
+  );
+}

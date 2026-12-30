@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiDelete, apiError, apiGet, apiHandlers } from "@/lib/api-route";
-import { DRIVER_COLUMNS, Driver, SessionKindSchema, Standing, toDriver, toIso } from "@/lib/api-schemas/pitwall";
+import { DRIVER_COLUMNS, Driver, REAL_TEAM_COLUMNS, RealTeam, SessionKindSchema, Standing, toDriver, toIso, toRealTeam } from "@/lib/api-schemas/pitwall";
 import { BUDGET, ROSTER_SIZE } from "@/lib/fantasy/scoring";
 import { leagueError } from "@/lib/league-errors";
 import { readStandings } from "@/lib/leagues.server";
@@ -18,6 +18,8 @@ const Team = z.object({
   totalPoints: z.number(),
   spent: z.number(),
   drivers: z.array(TeamDriver),
+  // The real team in the line-up, with what it has earned for this member; null until one is chosen.
+  realTeam: RealTeam.extend({ earned: z.number() }).nullable(),
   recent: z.array(
     z.object({
       sessionId: z.uuid(),
@@ -41,6 +43,7 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
           id: z.uuid(),
           name: z.string(),
           code: z.string(),
+          seriesId: z.string().nullable(),
           budget: z.number(),
           rosterSize: z.number(),
           standings: z.array(Standing),
@@ -49,7 +52,7 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
         handler: async ({ input, supabase, userId }) => {
           const { data: league, error } = await supabase
             .from("leagues")
-            .select("id, name, code")
+            .select("id, name, code, series_id")
             .eq("id", input.id)
             .maybeSingle();
           if (error) throw error;
@@ -60,7 +63,7 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
 
           const { data: member, error: memberError } = await supabase
             .from("league_members")
-            .select("id, captain_driver_id, roster_entries(driver_id, drivers(" + DRIVER_COLUMNS + "))")
+            .select("id, captain_driver_id, constructor_id, teams(" + REAL_TEAM_COLUMNS + "), roster_entries(driver_id, drivers(" + DRIVER_COLUMNS + "))")
             .eq("id", shown.memberId)
             .single();
           if (memberError) throw memberError;
@@ -73,10 +76,22 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
             .limit(1000);
           if (scoreError) throw scoreError;
 
+          const { data: teamScores, error: teamScoreError } = await supabase
+            .from("member_team_scores")
+            .select("team_id, points, sessions(id, name, kind, starts_at, series_id, events(name))")
+            .eq("member_id", shown.memberId)
+            .order("created_at", { ascending: false })
+            .limit(1000);
+          if (teamScoreError) throw teamScoreError;
+
           const earned = new Map<string, number>();
           const bySession = new Map<string, { sessionId: string; sessionName: string; kind: string; eventName: string; seriesId: string; startsAt: string; points: number }>();
-          for (const score of scores) {
-            earned.set(score.driver_id, (earned.get(score.driver_id) ?? 0) + score.points);
+          const all = [
+            ...scores.map((s) => ({ key: s.driver_id, points: s.points, sessions: s.sessions })),
+            ...teamScores.map((s) => ({ key: s.team_id, points: s.points, sessions: s.sessions })),
+          ];
+          for (const score of all) {
+            earned.set(score.key, (earned.get(score.key) ?? 0) + score.points);
             if (!score.sessions) continue;
             const entry = bySession.get(score.sessions.id) ?? {
               sessionId: score.sessions.id,
@@ -93,6 +108,7 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
 
           const rows = member as unknown as {
             captain_driver_id: string | null;
+            teams: Parameters<typeof toRealTeam>[0] | null;
             roster_entries: { driver_id: string; drivers: Parameters<typeof toDriver>[0] | null }[];
           };
           const drivers = rows.roster_entries
@@ -104,10 +120,13 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
             }))
             .sort((a, b) => b.price - a.price);
 
+          const realTeam = rows.teams ? { ...toRealTeam(rows.teams), earned: earned.get(rows.teams.id) ?? 0 } : null;
+
           return {
             id: league.id,
             name: league.name,
             code: league.code,
+            seriesId: league.series_id,
             budget: BUDGET,
             rosterSize: ROSTER_SIZE,
             standings,
@@ -118,8 +137,9 @@ export const Route = createFileRoute("/api/public/leagues/$id")({
               displayName: shown.displayName,
               isMine: shown.isMe,
               totalPoints: shown.totalPoints,
-              spent: drivers.reduce((sum, d) => sum + d.price, 0),
+              spent: drivers.reduce((sum, d) => sum + d.price, 0) + (realTeam?.price ?? 0),
               drivers,
+              realTeam,
               recent: [...bySession.values()]
                 .sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))
                 .slice(0, 10)

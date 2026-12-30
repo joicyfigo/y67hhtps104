@@ -43,7 +43,7 @@ export default function RulesScreen() {
               [
                 "2",
                 "Schiera i piloti",
-                `Hai ${rules.budget} crediti per ${rules.rosterSize} piloti, anche di serie diverse. Scegli un capitano: i suoi punti valgono ${rules.captainMultiplier} volte.`,
+                `Hai ${rules.budget} crediti per ${rules.rosterSize} piloti e una scuderia. Nelle leghe di un solo campionato vengono tutti da lì; in quelle miste anche da serie diverse. Scegli un capitano: i suoi punti valgono ${rules.captainMultiplier} volte.`,
               ],
               [
                 "3",

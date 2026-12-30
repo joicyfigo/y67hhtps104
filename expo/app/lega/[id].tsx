@@ -4,7 +4,7 @@ import { RefreshControl, ScrollView, Share, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SegmentedControl } from "@/components/native";
-import { DriverCard } from "@/components/pw/FantasyCard";
+import { DriverCard, TeamCard } from "@/components/pw/FantasyCard";
 import { TiltCard } from "@/components/pw/TiltCard";
 import { Icon, LoadFailed, NumberPlate, PressRow, SeriesPlate, SkeletonRows } from "@/components/pw/Parts";
 import { Button } from "@/components/ui/Button";
@@ -13,6 +13,7 @@ import { getLeague, leaveLeague } from "@/lib/api.gen";
 import { credits, sessionTime, signed } from "@/lib/format";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { seriesInfo } from "@/lib/series";
 import { fonts, useThemeColors } from "@/lib/theme";
 import { useApi } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
@@ -66,6 +67,9 @@ export default function LeagueScreen() {
         <>
           <Text accessibilityRole="header" className="font-display text-[40px] uppercase leading-[44px] text-foreground">
             {league.name}
+          </Text>
+          <Text className="mt-inline font-cond text-[17px] uppercase text-muted-foreground">
+            {league.seriesId ? `Lega ${seriesInfo(league.seriesId).name}` : "Lega mista · tutti i campionati"}
           </Text>
           <PressRow
             accessibilityLabel={`Condividi il codice invito ${league.code.split("").join(" ")}`}
@@ -173,12 +177,12 @@ export default function LeagueScreen() {
                 </View>
               </View>
 
-              {league.team.drivers.length === 0 ? (
+              {league.team.drivers.length === 0 && !league.team.realTeam ? (
                 <View className="mt-inset rounded-card bg-card p-inset">
                   <Text className="font-body text-[15px] leading-[21px] text-muted-foreground">
                     {league.team.isMine
-                      ? "Il box è vuoto. Vai al mercato e scegli i tuoi piloti prima della prossima sessione."
-                      : "Questa scuderia non ha ancora scelto i piloti."}
+                      ? `Il box è vuoto. Vai al mercato e scegli ${league.rosterSize} piloti e una scuderia prima della prossima sessione.`
+                      : "Questa scuderia non ha ancora scelto la formazione."}
                   </Text>
                 </View>
               ) : (
@@ -193,12 +197,17 @@ export default function LeagueScreen() {
                         </TiltCard>
                       ))
                     : null}
+                  {gridWidth > 0 && league.team.realTeam ? (
+                    <TiltCard>
+                      <TeamCard team={league.team.realTeam} points={league.team.realTeam.earned} width={Math.floor((gridWidth - 12) / 2)} />
+                    </TiltCard>
+                  ) : null}
                 </View>
               )}
 
               {league.team.isMine ? (
                 <Button className="mt-inset" onPress={() => router.push({ pathname: "/mercato/[id]", params: { id } })}>
-                  {league.team.drivers.length === 0 ? "Vai al mercato piloti" : "Cambia piloti"}
+                  {league.team.drivers.length === 0 && !league.team.realTeam ? "Vai al mercato" : "Cambia formazione"}
                 </Button>
               ) : (
                 <Button className="mt-inset" variant="tinted" onPress={() => setMemberId(null)}>
@@ -229,7 +238,7 @@ export default function LeagueScreen() {
                     ))}
                   </View>
                 </View>
-              ) : league.team.drivers.length > 0 ? (
+              ) : league.team.drivers.length > 0 || league.team.realTeam ? (
                 <Text className="mt-inset font-body text-[13px] leading-[18px] text-muted-foreground">
                   I punti arrivano da soli dopo ogni sessione che inizia da adesso in poi.
                 </Text>

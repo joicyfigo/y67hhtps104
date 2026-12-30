@@ -100,6 +100,7 @@ export interface GetLeagueOutput {
   id: string;
   name: string;
   code: string;
+  seriesId: string | null;
   budget: number;
   rosterSize: number;
   standings: {
@@ -134,6 +135,15 @@ export interface GetLeagueOutput {
       earned: number;
       isCaptain: boolean;
     }[];
+    realTeam: {
+      id: string;
+      seriesId: string;
+      name: string;
+      color: string;
+      price: number;
+      seasonPoints: number;
+      earned: number;
+    } | null;
     recent: {
       sessionId: string;
       sessionName: string;
@@ -192,6 +202,7 @@ export interface GetPaddockOutput {
     id: string;
     name: string;
     code: string;
+    seriesId: string | null;
     memberCount: number;
     teamName: string;
     teamColor: string;
@@ -262,6 +273,14 @@ export interface ListDriversOutput {
     seasonPoints: number;
     active: boolean;
   }[];
+  teams: {
+    id: string;
+    seriesId: string;
+    name: string;
+    color: string;
+    price: number;
+    seasonPoints: number;
+  }[];
   series: {
     id: string;
     name: string;
@@ -307,6 +326,7 @@ export interface ListMyLeaguesOutput {
     id: string;
     name: string;
     code: string;
+    seriesId: string | null;
     memberCount: number;
     teamName: string;
     teamColor: string;

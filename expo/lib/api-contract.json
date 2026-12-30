@@ -286,6 +286,12 @@
           "code": {
             "type": "string"
           },
+          "seriesId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "budget": {
             "type": "number"
           },
@@ -427,6 +433,51 @@
                   "additionalProperties": false
                 }
               },
+              "realTeam": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "seriesId": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "color": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "number"
+                      },
+                      "seasonPoints": {
+                        "type": "number"
+                      },
+                      "earned": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "seriesId",
+                      "name",
+                      "color",
+                      "price",
+                      "seasonPoints",
+                      "earned"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "recent": {
                 "type": "array",
                 "items": {
@@ -486,6 +537,7 @@
               "totalPoints",
               "spent",
               "drivers",
+              "realTeam",
               "recent"
             ],
             "additionalProperties": false
@@ -495,6 +547,7 @@
           "id",
           "name",
           "code",
+          "seriesId",
           "budget",
           "rosterSize",
           "standings",
@@ -723,6 +776,12 @@
                 "code": {
                   "type": "string"
                 },
+                "seriesId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "memberCount": {
                   "type": "number"
                 },
@@ -743,6 +802,7 @@
                 "id",
                 "name",
                 "code",
+                "seriesId",
                 "memberCount",
                 "teamName",
                 "teamColor",
@@ -1001,6 +1061,43 @@
               "additionalProperties": false
             }
           },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "seriesId": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "seasonPoints": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "seriesId",
+                "name",
+                "color",
+                "price",
+                "seasonPoints"
+              ],
+              "additionalProperties": false
+            }
+          },
           "series": {
             "type": "array",
             "items": {
@@ -1033,6 +1130,7 @@
         },
         "required": [
           "drivers",
+          "teams",
           "series",
           "budget",
           "rosterSize"
@@ -1199,6 +1297,12 @@
                 "code": {
                   "type": "string"
                 },
+                "seriesId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "memberCount": {
                   "type": "number"
                 },
@@ -1219,6 +1323,7 @@
                 "id",
                 "name",
                 "code",
+                "seriesId",
                 "memberCount",
                 "teamName",
                 "teamColor",
@@ -1433,10 +1538,10 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/pitwall.ts": "sha256:ba5189c5a43db6ae3874cbb74f04f6c90fbce9b8c738e6f5e5b4d43a99a7f300",
+    "src/lib/api-schemas/pitwall.ts": "sha256:357b072a5c398e5a9ec3acefd7c8a3f0fceedb1bc71797e4be2f3402a67e5ca0",
     "src/lib/fantasy/scoring.ts": "sha256:74f69116778c8767c30d1182e9c97fd28e8fa8d5dad65a8199ea9bfa16ff8630",
     "src/lib/league-errors.ts": "sha256:b82939da73c427c5d7261853795350067999097c81d9b1f66e119c3c121a2ac7",
-    "src/lib/leagues.server.ts": "sha256:6c91b97d7cd7a881b7db1105d668064acd3ee12d5b5167f59375b93c26deba4c",
+    "src/lib/leagues.server.ts": "sha256:04178f9d9958331acc208b4477b89faeea9fc13ef06920c5c439631b098bb425",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/sync/f1.server.ts": "sha256:a75c4657121444cf4f00e13cad34541caabb985aa07e99b2a0e961e62603d49a",
     "src/lib/sync/http.server.ts": "sha256:612412063daa77202091821ae30266ffb61dfcdc3f332298df8363a408976610",
@@ -1444,12 +1549,12 @@
     "src/lib/sync/nascar.server.ts": "sha256:7e212bc94bc14c0d7cfc4ad7ecc46585b984e8ab07c9496839404a57e128cc00",
     "src/lib/sync/news.server.ts": "sha256:5b05c041bf9bacd37c39a2442af7bf47c86da7d5fc7126e87074dc6b9c940ec1",
     "src/lib/sync/run.server.ts": "sha256:057ba40a1da98ce3c192eac6e9fd4bdb6936ea0e4f43068356757515b33799f6",
-    "src/routes/api/public/drivers.ts": "sha256:b0abd8aa2e88cdb9e3e26c3ed1ee76f32a559f88c138255de7dece9ab6323168",
+    "src/routes/api/public/drivers.ts": "sha256:87d247b2aab1b5349e44e3070fbf784e53f2f1f91e07bd29f793b701c5d21e5b",
     "src/routes/api/public/events.$id.ts": "sha256:952f9133117ce35dd63a8ed1792724c31bbfce8618d0aca1fda889cdad808f91",
     "src/routes/api/public/events.ts": "sha256:d7279a53739149240970d6b7515d973072e5213531ed6e8d5f34a5a4dfea81c9",
     "src/routes/api/public/hooks/sync.ts": "sha256:65f2957e502b1ab5777d522601cd00a281a2d3346188f527dba4e59816b20b50",
     "src/routes/api/public/leagues.$id.roster.ts": "sha256:b617e7c9c634831459b2f94aa2a5bced47d24e44327556213a9f6aa54b452be4",
-    "src/routes/api/public/leagues.$id.ts": "sha256:85ade129dba32d9f0f182514142bc461478f4e8737ab4c2e36eeda0f94dd4a61",
+    "src/routes/api/public/leagues.$id.ts": "sha256:8c7bfed6d3643b0a77f09a6b906c64267a5acfa7844a6ae4a4a51a6e446f4884",
     "src/routes/api/public/leagues.join.ts": "sha256:a8d95ad78e359267f06679f356c50f016282c3c03b4c52d56c5d615d0ec0dc86",
     "src/routes/api/public/leagues.ts": "sha256:7ee7d58c9db388534025b11c3e9ef60e56c985214716c5e81ad87034dc33fd40",
     "src/routes/api/public/news.ts": "sha256:2807574bea39894ca37171d7176b27a33a80a501723cdd983872daecd7f9fcae",

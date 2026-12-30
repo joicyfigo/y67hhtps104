@@ -17,6 +17,24 @@ export const Driver = z.object({
   active: z.boolean(),
 });
 
+/** A real team (a constructor) that a fantasy line-up can field next to its drivers. */
+export const RealTeam = z.object({
+  id: z.uuid(),
+  seriesId: z.string(),
+  name: z.string(),
+  color: z.string(),
+  price: z.number(),
+  seasonPoints: z.number(),
+});
+
+export type RealTeamRow = { id: string; series_id: string; name: string; color: string; price: number; season_points: number };
+
+export const REAL_TEAM_COLUMNS = "id, series_id, name, color, price, season_points";
+
+export function toRealTeam(row: RealTeamRow): z.input<typeof RealTeam> {
+  return { id: row.id, seriesId: row.series_id, name: row.name, color: row.color, price: Number(row.price), seasonPoints: row.season_points };
+}
+
 export const SessionSummary = z.object({
   id: z.uuid(),
   kind: SessionKindSchema,
@@ -64,6 +82,8 @@ export const LeagueSummary = z.object({
   id: z.uuid(),
   name: z.string(),
   code: z.string(),
+  // The championship the league plays; null when it is open to all of them.
+  seriesId: z.string().nullable(),
   memberCount: z.number(),
   teamName: z.string(),
   teamColor: z.string(),
